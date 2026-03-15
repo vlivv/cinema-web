@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">Admin - Users</ui:define>
+    <ui:define name="pageTitle">Admin - Users</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-5 mb-5">
+            <h:form id="listForm">
+
+                <f:metadata>
+                    <f:viewAction action="#{adminUserListBB.load}" onPostback="false" />
+                </f:metadata>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">Users Management</h2>
+                    <!-- Jeśli nie dodajesz użytkowników, możesz to usunąć -->
+                    <h:link outcome="/pages/admin/userEdit.xhtml"
+                            styleClass="btn btn-success px-4 fw-bold shadow-sm">
+                        <i class="fa fa-user-plus me-1"></i> Add New User
+                        <f:param name="id" value="0"/>
+                    </h:link>
+                </div>
+
+                <h:messages styleClass="alert alert-info mb-4" />
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+
+                        <h:panelGroup rendered="#{empty adminUserListBB.users}">
+                            <div class="p-5 text-center">
+                                <i class="fa fa-users fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">No users found.</p>
+                            </div>
+                        </h:panelGroup>
+
+                        <h:panelGroup rendered="#{not empty adminUserListBB.users}">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4" style="width:90px;">ID</th>
+                                            <th>Login</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th class="text-end pe-4">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ui:repeat value="#{adminUserListBB.users}" var="u">
+                                            <tr>
+                                                <td class="ps-4 text-muted">##{u.userId}</td>
+
+                                                <!-- Jeśli w encji masz login zamiast username, zamień u.username -> u.login -->
+                                                <td class="fw-bold">#{u.login}</td>
+                                                <td>#{u.email}</td>
+
+                                                <!-- Zakładam, że na UI pokazujesz jedną rolę (aktualną) -->
+                                                <td>
+                                                    <span class="badge bg-info text-dark">
+                                                        #{u.currentRole}
+                                                    </span>
+                                                </td>
+
+                                                <td class="text-end pe-4">
+                                                    <div class="d-flex justify-content-end gap-2">
+                                                        <h:link outcome="/pages/admin/userEdit.xhtml"
+                                                                styleClass="btn btn-sm fw-bold shadow-sm py-1 text-white"
+                                                                style="background-color: #5a8dee; border-color: #5a8dee; width: 85px;">
+                                                            <i class="fa fa-edit me-1"></i> Edit
+                                                            <f:param name="id" value="#{u.userId}" />
+                                                        </h:link>
+
+                                                        <h:commandLink action="#{adminUserListBB.delete(u)}"
+                                                                       styleClass="btn btn-sm fw-bold shadow-sm py-1 text-white"
+                                                                       style="background-color: #6c757d; border-color: #6c757d; width: 85px;"
+                                                                       onclick="return confirm('Delete user #{u.username}?');">
+                                                            <i class="fa fa-trash me-1"></i> Delete
+                                                            <f:ajax render="listForm" />
+                                                        </h:commandLink>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ui:repeat>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </h:panelGroup>
+
+                    </div>
+                </div>
+
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

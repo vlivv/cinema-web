@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xml:lang="#{facesContext.viewRoot.locale.language}"
+      lang="#{facesContext.viewRoot.locale.language}">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title><ui:insert name="title">#{txt['app.title']}</ui:insert></title>
+
+    <link rel="stylesheet" type="text/css" href="#{resource['template:css/bootstrap.min.css']}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="#{resource['template:css/global.css']}" />
+    <link rel="stylesheet" type="text/css" href="#{resource['template:css/index.css']}" />
+
+    <link rel="stylesheet" type="text/css"
+          href="https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&amp;display=swap" />
+    <link rel="stylesheet" type="text/css"
+          href="https://fonts.googleapis.com/css2?family=Poppins&amp;display=swap" />
+
+    <script type="text/javascript" src="#{resource['template:js/bootstrap.bundle.min.js']}"></script>
+    <script type="text/javascript" src="#{resource['template:js/common.js']}"></script>
+
+    <ui:insert name="head" />
+</head>
+
+<body>
+
+<div class="main clearfix position-relative">
+
+    <div class="modal fade"
+         id="exampleModal2"
+         tabindex="-1"
+         aria-labelledby="exampleModalLabel"
+         aria-hidden="true"
+         style="top:0;">
+
+        <div class="modal-dialog">
+            <div class="modal-content bg-transparent border-0">
+
+                <div class="modal-header border-0">
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="#{txt['ui.close']}">
+                        <i class="fa fa-close"></i>
+                    </button>
+                </div>
+
+                <div class="modal-body p-0">
+                    <div class="search_1">
+                        <div class="input-group">
+                            <input type="text"
+                                   class="form-control bg-white border-0"
+                                   placeholder="#{txt['ui.search.placeholder']}" />
+                            <span class="input-group-btn">
+                                <button type="button"
+                                        class="btn btn-primary bg_oran border_1 rounded-0 p-3 px-4"
+                                        aria-label="#{txt['ui.search']}">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="main_1 clearfix position-absolute top-0 w-100">
+        <section id="header">
+
+            <nav class="navbar navbar-expand-md navbar-light px_4"
+                 id="navbar_sticky">
+
+                <div class="container-fluid">
+
+                    <a class="navbar-brand p-0 fw-bold text-white"
+                       href="/public/cinema.xhtml">
+                        <i class="fa fa-modx col_oran"></i>
+                        #{txt['app.title']}
+                    </a>
+
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent"
+                            aria-controls="navbarSupportedContent"
+                            aria-expanded="false"
+                            aria-label="#{txt['ui.nav.toggle']}">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse"
+                         id="navbarSupportedContent">
+
+                        <ul class="navbar-nav mb-0 ms-auto">
+
+                            <h:link styleClass="nav-link active" outcome="/public/home.xhtml"
+                                    value="#{txt['nav.home']}" />
+
+                            <h:link styleClass="nav-link" outcome="/public/screening.xhtml"
+                                    value="#{txt['nav.repertoire']}" />
+
+                            <h:link styleClass="nav-link" outcome="/public/movies.xhtml"
+                                    value="#{txt['nav.movies']}" />
+
+                            <h:link styleClass="nav-link" outcome="/public/contact.xhtml"
+                                    value="#{txt['nav.contact']}" />
+
+                        </ul>
+
+                        <ul class="navbar-nav mb-0 ms-auto">
+
+                            <li class="nav-item">
+                                <h:link outcome="/public/login"
+                                        rendered="#{empty loginBB.user}"
+                                        styleClass="nav-link fs-5 drop_icon"
+                                        title="#{txt['nav.login']}">
+                                    <i class="fa fa-user text-white"></i>
+                                </h:link>
+
+                                <h:link outcome="/pages/user/account"
+                                        rendered="#{not empty loginBB.user}"
+                                        styleClass="nav-link fs-5 drop_icon"
+                                        title="#{txt['nav.account']}">
+                                    <i class="fa fa-user text-orange" style="color: #f28b24 !important;"></i>
+                                </h:link>
+                            </li>
+
+                            <li class="nav-item">
+                                <h:link outcome="/pages/admin/dashboard"
+                                        value="#{txt['nav.adminPanel']}"
+                                        rendered="#{not empty loginBB.user and loginBB.remoteClient.isInRole('admin')}"
+                                        styleClass="nav-link text-warning fw-bold" />
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+            </nav>
+
+        </section>
+    </div>
+
+    <main>
+        <ui:insert name="content" />
+    </main>
+
+    <ui:include src="/templates/footer-snippet.xhtml" />
+
+</div>
+
+</body>
+</html>

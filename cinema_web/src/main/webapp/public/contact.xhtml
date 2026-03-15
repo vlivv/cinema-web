@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['contact.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['contact.title']}</ui:define>
+
+    <ui:define name="content">
+
+        <section id="center" class="center_home">
+            <div class="container-xl">
+                <div class="row mt-5">
+                    <div class="col-md-12 text-center">
+                        <h1 class="text-white fw-bold">#{txt['contact.header']}</h1>
+                        <p class="text-light">#{txt['contact.subheader']}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-info py-5 bg-light">
+            <div class="container-xl">
+                <div class="row justify-content-center">
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm border-0 p-5 text-center h-100">
+                            <div class="mb-4">
+                                <i class="fa fa-phone col_oran" style="font-size: 3.5rem; color: #e36015;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">#{txt['contact.callUs']}</h4>
+                            <p class="text-muted fs-5">+48 123 456 789</p>
+                            <p class="small text-muted">#{txt['contact.hours']}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm border-0 p-5 text-center h-100">
+                            <div class="mb-4">
+                                <i class="fa fa-envelope col_oran" style="font-size: 3.5rem; color: #e36015;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">#{txt['contact.emailUs']}</h4>
+                            <p class="text-muted fs-5">support@movietheme.com</p>
+                            <p class="small text-muted">#{txt['contact.replyTime']}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card shadow-sm border-0 p-5 text-center h-100">
+                            <div class="mb-4">
+                                <i class="fa fa-map-marker col_oran" style="font-size: 3.5rem; color: #e36015;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">#{txt['contact.visitUs']}</h4>
+                            <p class="text-muted fs-5">ul. Filmowa 12</p>
+                            <p class="text-muted">00-001 Warsaw, Poland</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </ui:define>
+</ui:composition>

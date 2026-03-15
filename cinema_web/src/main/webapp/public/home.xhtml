@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/main-template.xhtml">
+
+    <ui:define name="title">#{txt['home.title']}</ui:define>
+
+    <ui:define name="content">
+
+        <div class="main_2 clearfix">
+            <section id="center" class="center_home">
+
+                <div id="carouselExampleCaptions"
+                     class="carousel slide"
+                     data-bs-ride="carousel">
+
+                    <div class="carousel-indicators">
+                        <button type="button"
+                                data-bs-target="#carouselExampleCaptions"
+                                data-bs-slide-to="0"
+                                class="active"
+                                aria-label="#{txt['home.carousel.slide']} 1"></button>
+
+                        <button type="button"
+                                data-bs-target="#carouselExampleCaptions"
+                                data-bs-slide-to="1"
+                                aria-label="#{txt['home.carousel.slide']} 2"></button>
+
+                        <button type="button"
+                                data-bs-target="#carouselExampleCaptions"
+                                data-bs-slide-to="2"
+                                aria-label="#{txt['home.carousel.slide']} 3"></button>
+                    </div>
+
+                    <div class="carousel-inner">
+
+                        <div class="carousel-item active">
+                            <img src="#{resource['template:img/2.jpg']}"
+                                 class="d-block w-100"
+                                 alt="#{txt['home.carousel.slide']} 1" />
+
+                            <div class="carousel-caption d-md-block">
+                                <h3 class="col_oran">#{txt['home.hero1.kicker']}</h3>
+                                <h1 class="text-white mt-3">
+                                    #{txt['home.hero1.titleLine1']} <br /> #{txt['home.hero1.titleLine2']}
+                                </h1>
+
+                                <p class="mt-3 text-light w-75">
+                                    #{txt['home.hero1.desc1']} <br />
+                                    #{txt['home.hero1.desc2']}
+                                </p>
+
+                                <ul class="mb-0 mt-4">
+                                    <li class="d-inline-block">
+                                        <h:link outcome="screening" styleClass="button">
+                                            <i class="fa fa-calendar me-1"></i> #{txt['home.hero1.cta']}
+                                        </h:link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="#{resource['template:img/1.jpg']}"
+                                 class="d-block w-100"
+                                 alt="#{txt['home.carousel.slide']} 2" />
+
+                            <div class="carousel-caption d-md-block">
+                                <h3 class="col_oran">#{txt['home.hero2.kicker']}</h3>
+                                <h1 class="text-white mt-3">
+                                    #{txt['home.hero2.titleLine1']} <br /> #{txt['home.hero2.titleLine2']}
+                                </h1>
+
+                                <p class="mt-3 text-light w-75">
+                                    #{txt['home.hero2.desc1']} <br/>
+                                    #{txt['home.hero2.desc2']}
+                                </p>
+
+                                <ul class="mb-0 mt-4">
+                                    <li class="d-inline-block">
+                                        <h:link outcome="movies" styleClass="button">
+                                            <i class="fa fa-film me-1"></i> #{txt['home.hero2.cta']}
+                                        </h:link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <img src="#{resource['template:img/3.jpg']}"
+                                 class="d-block w-100"
+                                 alt="#{txt['home.carousel.slide']} 3" />
+
+                            <div class="carousel-caption d-md-block">
+                                <h3 class="col_oran">#{txt['home.hero3.kicker']}</h3>
+                                <h1 class="text-white mt-3">
+                                    #{txt['home.hero3.titleLine1']} <br /> #{txt['home.hero3.titleLine2']}
+                                </h1>
+
+                                <p class="mt-3 text-light w-75">
+                                    #{txt['home.hero3.desc1']} <br/>
+                                    #{txt['home.hero3.desc2']}
+                                </p>
+
+                                <ul class="mb-0 mt-4">
+                                    <li class="d-inline-block">
+                                        <h:link outcome="contact" styleClass="button">
+                                            <i class="fa fa-envelope me-1"></i> #{txt['home.hero3.cta']}
+                                        </h:link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#carouselExampleCaptions"
+                            data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">#{txt['ui.previous']}</span>
+                    </button>
+
+                    <button class="carousel-control-next"
+                            type="button"
+                            data-bs-target="#carouselExampleCaptions"
+                            data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">#{txt['ui.next']}</span>
+                    </button>
+
+                </div>
+
+            </section>
+        </div>
+
+        <div class="border_dashed"></div>
+
+        <section id="join" class="px_4 p_3">
+            <div class="container-fluid">
+                <div class="row join_1">
+
+                    <div class="col-md-4">
+                        <div class="join_1l position-relative overflow-hidden rounded shadow-sm">
+                            <div class="join_1li">
+                                <img src="#{resource['template:img/4.jpg']}" class="w-100" alt="#{txt['home.join.tech.alt']}" />
+                            </div>
+                            <div class="join_1li1 p-4 bg_backo position-absolute w-100 h-100 top-0 d-flex align-items-center">
+                                <div class="join_1li1n row w-100 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="join_1li1l">
+                                            <h6 class="text-light text-uppercase small">#{txt['home.join1.kicker']}</h6>
+                                            <h3 class="mb-0 text-white fw-bold">#{txt['home.join1.titleLine1']} <br /> &amp; #{txt['home.join1.titleLine2']}</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="join_1li1r">
+                                            <span class="d-inline-block bg_oran text-white rounded-circle text-center font_50">
+                                                <i class="fa fa-desktop"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="join_1l position-relative overflow-hidden rounded shadow-sm">
+                            <div class="join_1li">
+                                <img src="#{resource['template:img/4.jpg']}" class="w-100" alt="#{txt['home.join.snacks.alt']}" />
+                            </div>
+                            <div class="join_1li1 p-4 bg_backo position-absolute w-100 h-100 top-0 d-flex align-items-center">
+                                <div class="join_1li1n row w-100 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="join_1li1l">
+                                            <h6 class="text-light text-uppercase small">#{txt['home.join2.kicker']}</h6>
+                                            <h3 class="mb-0 text-white fw-bold">#{txt['home.join2.titleLine1']} <br /> &amp; #{txt['home.join2.titleLine2']}</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="join_1li1r">
+                                            <span class="d-inline-block bg_oran text-white rounded-circle text-center font_50">
+                                                <i class="fa fa-cutlery"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="join_1l position-relative overflow-hidden rounded shadow-sm">
+                            <div class="join_1li">
+                                <img src="#{resource['template:img/4.jpg']}" class="w-100" alt="#{txt['home.join.comfort.alt']}" />
+                            </div>
+                            <div class="join_1li1 p-4 bg_backo position-absolute w-100 h-100 top-0 d-flex align-items-center">
+                                <div class="join_1li1n row w-100 align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="join_1li1l">
+                                            <h6 class="text-light text-uppercase small">#{txt['home.join3.kicker']}</h6>
+                                            <h3 class="mb-0 text-white fw-bold">#{txt['home.join3.titleLine1']} <br /> #{txt['home.join3.titleLine2']}</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="join_1li1r">
+                                            <span class="d-inline-block bg_oran text-white rounded-circle text-center font_50">
+                                                <i class="fa fa-star"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="feat" class="p_3 bg-light">
+            <div class="container-xl">
+
+                <div class="row feat_1 mb-4">
+                    <div class="col-md-6">
+                        <div class="feat_1l">
+                            <span class="fa fa-film col_oran"></span>
+                            <h6 class="text-muted mt-3">#{txt['home.featured.kicker']}</h6>
+                            <h1 class="mb-0 font_50">#{txt['home.featured.title']}</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row feat_2">
+                    <ui:repeat value="#{movieBB.featuredMovies}" var="movie">
+                        <div class="col-md-4">
+                            <div class="feat_2i position-relative">
+
+                                <div class="feat_2i1">
+                                    <div class="grid clearfix">
+                                        <figure class="effect-jazz mb-0">
+                                            <h:link outcome="moviesDetails">
+                                                <f:param name="id" value="#{movie.movieId}" />
+                                                <h:graphicImage value="#{movie.posterUrl}"
+                                                                styleClass="w-100"
+                                                                style="height: 480px; object-fit: cover;"
+                                                                alt="#{movie.title}" />
+                                            </h:link>
+                                        </figure>
+                                    </div>
+                                </div>
+
+                                <div class="feat_2i2 position-absolute bg-white shadow_box p-4"
+                                     style="bottom: 20px; left: 20px; right: 20px; z-index: 5;">
+                                    <h5>
+                                        <h:link outcome="moviesDetails" styleClass="text-black fw-bold">
+                                            <f:param name="id" value="#{movie.movieId}" />
+                                            <h:outputText value="#{movie.title}" />
+                                        </h:link>
+                                    </h5>
+
+                                    <h6 class="font_14 mt-3">
+                                        <i class="fa fa-tag col_oran me-1"></i>
+                                        <h:outputText value="#{movie.genre}" />
+                                        <i class="fa fa-clock-o col_oran me-1 ms-3"></i>
+                                        <h:outputText value="#{movie.durationMin} #{txt['home.mins']}" />
+                                    </h6>
+
+                                    <ul class="mb-0 mt-3 font_14 list-unstyled">
+                                        <li class="d-inline-block">
+                                            <h:link outcome="moviesDetails" styleClass="col_oran fw-bold">
+                                                <f:param name="id" value="#{movie.movieId}" />
+                                                #{txt['home.moreInfo']}
+                                            </h:link>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </ui:repeat>
+                </div>
+
+            </div>
+        </section>
+
+    </ui:define>
+
+</ui:composition>

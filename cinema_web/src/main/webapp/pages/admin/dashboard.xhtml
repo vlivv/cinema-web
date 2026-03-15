@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                template="/templates/header-snippet.xhtml">
+
+  <ui:define name="title">#{txt['admin.dashboard.title']}</ui:define>
+  <ui:define name="pageTitle">#{txt['admin.dashboard.pageTitle']}</ui:define>
+
+  <ui:define name="content">
+    <section class="p_3">
+      <div class="container-xl">
+        <div class="row mb-4">
+          <div class="col-12 d-flex justify-content-between align-items-center">
+            <h2 class="fw-bold mb-0">#{txt['admin.dashboard.header']}</h2>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <div class="text-muted">#{txt['admin.dashboard.movies']}</div>
+                <div class="fs-2 fw-bold">#{adminDashboardBB.moviesCount}</div>
+                <h:link outcome="/pages/admin/movieList.xhtml"
+                        styleClass="p-2 px-3 font_14 mt-2 d-inline-block text-white text-decoration-none fw-bold rounded"
+                        style="background-color: #e36015;">
+                  #{txt['admin.dashboard.manage']}
+                </h:link>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <div class="text-muted">#{txt['admin.dashboard.screenings']}</div>
+                <div class="fs-2 fw-bold">#{adminDashboardBB.screeningsCount}</div>
+                <h:link outcome="/pages/admin/screeningList.xhtml"
+                        styleClass="p-2 px-3 font_14 mt-2 d-inline-block text-white text-decoration-none fw-bold rounded"
+                        style="background-color: #e36015;">
+                  #{txt['admin.dashboard.manage']}
+                </h:link>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <div class="text-muted">#{txt['admin.dashboard.reservations']}</div>
+                <div class="fs-2 fw-bold">#{adminDashboardBB.reservationsCount}</div>
+                <h:link outcome="/pages/admin/reservationList.xhtml"
+                        styleClass="p-2 px-3 font_14 mt-2 d-inline-block text-white text-decoration-none fw-bold rounded"
+                        style="background-color: #e36015;">
+                  #{txt['admin.dashboard.manage']}
+                </h:link>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </ui:define>
+</ui:composition>
+

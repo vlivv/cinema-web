@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['account.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['account.title']}</ui:define>
+
+    <ui:define name="content">
+
+        <section id="center" class="center_home">
+            <div class="container-xl">
+                <div class="row mt-5">
+                    <div class="col-md-12">
+                        <h1 class="text-white fw-bold">#{txt['account.header']}</h1>
+                        <p class="text-light">#{txt['account.subheader']}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="account-details py-5 bg-light">
+            <div class="container-xl">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0 p-4 text-center">
+                            <div class="mb-3">
+                                <i class="fa fa-user-circle col_oran" style="font-size: 5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold">#{loginBB.user.login}</h4>
+                            <p class="text-muted">#{txt['account.member']}</p>
+                            <hr/>
+                            <h:form>
+                                <h:commandButton value="#{txt['account.logout']}"
+                                                 action="#{loginBB.doLogout()}"
+                                                 styleClass="btn btn-danger w-100 fw-bold p-2 shadow-sm" />
+                            </h:form>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="card shadow-sm border-0 p-4">
+
+                            <h5 class="fw-bold mb-4 border-bottom pb-2">#{txt['account.profileInfo']}</h5>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold">#{txt['account.username']}:</div>
+                                <div class="col-sm-8 text-muted">#{loginBB.user.login}</div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-4 fw-bold">#{txt['account.email']}:</div>
+                                <div class="col-sm-8 text-muted">#{loginBB.user.email}</div>
+                            </div>
+
+                            <h5 class="fw-bold mt-5 mb-4 border-bottom pb-2">#{txt['account.recentBookings']}</h5>
+
+                            <h:panelGroup rendered="#{empty accountBB.reservations}">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle me-2"></i>
+                                    #{txt['account.noBookings']}
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{not empty accountBB.reservations}">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#{txt['account.table.id']}</th>
+                                                <th>#{txt['account.table.movie']}</th>
+                                                <th>#{txt['account.table.screening']}</th>
+                                                <th>#{txt['account.table.status']}</th>
+                                                <th>#{txt['account.table.total']}</th>
+                                                <th class="text-center">#{txt['account.table.actions']}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ui:repeat value="#{accountBB.paginatedReservations}" var="r">
+                                                <tr>
+                                                    <td class="fw-bold">#{r.reservationId}</td>
+                                                    <td>#{r.screening.movie.title}</td>
+                                                    <td>
+                                                        <h:outputText value="#{r.screening.startTime}">
+                                                            <f:convertDateTime pattern="yyyy-MM-dd HH:mm" />
+                                                        </h:outputText>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge #{r.status == 'CONFIRMED' ? 'bg-success' : 'bg-warning text-dark'}">
+                                                            #{txt['reservation.status.'.concat(r.status)]}
+                                                        </span>
+                                                    </td>
+                                                    <td class="fw-bold text-nowrap">#{r.totalAmount} #{txt['account.currency']}</td>
+                                                    <td class="text-center">
+                                                        <h:link outcome="/pages/user/reservationDetails"
+                                                                styleClass="btn btn-sm fw-bold px-3 shadow-sm text-white"
+                                                                style="background-color: #e36015; border-color: #e36015;">
+                                                            <i class="fa fa-search me-1"></i> #{txt['account.details']}
+                                                            <f:param name="rid" value="#{r.reservationId}" />
+                                                        </h:link>
+                                                    </td>
+                                                </tr>
+                                            </ui:repeat>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <h:form rendered="#{accountBB.reservations.size() > 5}">
+                                    <nav aria-label="#{txt['account.pagination.aria']}" class="mt-4">
+                                        <ul class="pagination justify-content-center mb-0">
+
+                                            <li class="page-item #{accountBB.currentPage == 1 ? 'disabled' : ''}">
+                                                <h:commandLink action="#{accountBB.previousPage()}"
+                                                               styleClass="page-link border-0 shadow-sm mx-1 rounded text-dark">
+                                                    <i class="fa fa-angle-left"></i>
+                                                    <span class="visually-hidden">#{txt['ui.previous']}</span>
+                                                </h:commandLink>
+                                            </li>
+
+                                            <ui:repeat value="#{accountBB.pageNumbers}" var="p">
+                                                <li class="page-item">
+                                                    <h:commandLink action="#{accountBB.setPage(p)}"
+                                                                   value="#{p}"
+                                                                   styleClass="page-link shadow-sm border-0 mx-1 rounded fw-bold"
+                                                                   style="#{accountBB.currentPage == p ? 'background-color: #e36015 !important; color: white;' : 'color: #333; background-color: #f8f9fa;'}">
+                                                    </h:commandLink>
+                                                </li>
+                                            </ui:repeat>
+
+                                            <li class="page-item #{accountBB.currentPage == accountBB.totalPages ? 'disabled' : ''}">
+                                                <h:commandLink action="#{accountBB.nextPage()}"
+                                                               styleClass="page-link border-0 shadow-sm mx-1 rounded text-dark">
+                                                    <i class="fa fa-angle-right"></i>
+                                                    <span class="visually-hidden">#{txt['ui.next']}</span>
+                                                </h:commandLink>
+                                            </li>
+
+                                        </ul>
+                                    </nav>
+                                </h:form>
+                            </h:panelGroup>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </ui:define>
+</ui:composition>
+

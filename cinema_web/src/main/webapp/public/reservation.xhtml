@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['reservation.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['reservation.title']}</ui:define>
+
+    <style>
+        .seat-container { position: relative; display: inline-block; margin: 2px; }
+        .seat-number {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            pointer-events: none;
+        }
+        .seat-icon { font-size: 1.8rem; }
+        .seat-available { color: #28a745; }
+        .seat-selected { color: #f28b24; }
+        .seat-occupied { color: #dee2e6; cursor: not-allowed; }
+        .row-label { width: 30px; font-weight: bold; color: #6c757d; }
+        .cinema-screen { width: 60%; height: 8px; background: #333; margin: 20px auto; border-radius: 50% / 100% 100% 0 0; }
+    </style>
+
+    <ui:define name="content">
+        <h:outputStylesheet href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <h:outputStylesheet library="css" name="reservation.css" />
+
+        <style>
+            .seat-container {
+                position: relative;
+                display: inline-block;
+                margin: 2px;
+            }
+            .seat-number {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 0.65rem;
+                font-weight: bold;
+                color: white;
+                pointer-events: none;
+                user-select: none;
+            }
+            .seat-icon { font-size: 1.8rem; }
+
+            .seat-available { color: #28a745 !important; }
+            .seat-selected { color: #f28b24 !important; }
+            .seat-occupied { color: #6c757d !important; cursor: not-allowed; opacity: 0.5; }
+
+            .row-label { width: 30px; font-weight: bold; color: #6c757d; }
+            .cinema-screen {
+                width: 70%;
+                height: 12px;
+                background: #343a40;
+                border-radius: 50% / 100% 100% 0 0;
+                position: relative;
+            }
+            .screen-text { position: absolute; top: 20px; font-size: 0.8rem; letter-spacing: 5px; color: #adb5bd; }
+            .btn-orange { background-color: #f28b24 !important; border-color: #f28b24 !important; color: white !important; }
+        </style>
+
+        <div class="container mt-5 mb-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold text-uppercase mb-4">#{txt['reservation.chooseSeats']}</h2>
+                        <div class="cinema-screen mx-auto shadow-lg mb-2">
+                            <span class="screen-text">#{txt['reservation.screen']}</span>
+                        </div>
+                    </div>
+
+                    <h:form id="seatingForm">
+                        <div class="seating-area d-flex flex-column align-items-center overflow-auto py-4">
+
+                            <ui:repeat value="#{reservationBB.rowLabels}" var="row">
+                                <div class="seat-row d-flex align-items-center mb-2">
+
+                                    <span class="row-label me-3 text-end">#{row}</span>
+
+                                    <ui:repeat value="#{reservationBB.getSeatsInRow(row)}" var="seat">
+                                        <div class="seat-container">
+
+                                            <h:panelGroup rendered="#{reservationBB.isOccupied(seat['seat_id'])}">
+                                                <span class="seat-link seat-occupied" title="#{txt['reservation.seat.occupied']}">
+                                                    <i class="fa fa-square seat-icon"></i>
+                                                </span>
+                                            </h:panelGroup>
+
+                                            <h:panelGroup rendered="#{not reservationBB.isOccupied(seat['seat_id'])}">
+                                                <h:commandLink action="#{reservationBB.toggleSeat(seat['seat_id'])}"
+                                                               styleClass="seat-link #{reservationBB.getSeatClass(seat['seat_id'])}"
+                                                               title="#{txt['reservation.seat.toggle']}">
+                                                    <f:ajax render="@this :seatingForm:bookingSummary" />
+                                                    <i class="fa fa-square seat-icon"></i>
+                                                </h:commandLink>
+                                            </h:panelGroup>
+
+                                            <span class="seat-number">#{seat['seat_number']}</span>
+                                        </div>
+                                    </ui:repeat>
+
+                                    <span class="row-label ms-3 text-start">#{row}</span>
+                                </div>
+                            </ui:repeat>
+                        </div>
+
+                        <div class="row mt-5 pt-4 border-top align-items-center">
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-center justify-content-md-start">
+                                    <div class="me-3">
+                                        <i class="fa fa-square text-success me-1"></i> #{txt['reservation.legend.available']}
+                                    </div>
+                                    <div class="me-3">
+                                        <i class="fa fa-square text-warning me-1"></i> #{txt['reservation.legend.selected']}
+                                    </div>
+                                    <div>
+                                        <i class="fa fa-square text-secondary me-1"></i> #{txt['reservation.legend.occupied']}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                                <h:panelGroup id="bookingSummary">
+                                    <div class="d-inline-block me-4">
+                                        <span class="text-muted">#{txt['reservation.seats']}:</span>
+                                        <span class="fw-bold fs-5">#{reservationBB.selectedCount}</span>
+                                    </div>
+
+                                    <h:commandButton value="#{txt['reservation.confirm']}"
+                                                     action="#{reservationBB.proceedToPayment}"
+                                                     styleClass="btn btn-orange px-5 py-2 fw-bold text-uppercase"
+                                                     rendered="#{reservationBB.selectedCount > 0}" />
+
+                                    <h:commandButton value="#{txt['reservation.selectSeats']}"
+                                                     disabled="true"
+                                                     styleClass="btn btn-secondary px-5 py-2 fw-bold opacity-50 text-uppercase"
+                                                     rendered="#{reservationBB.selectedCount == 0}" />
+                                </h:panelGroup>
+                            </div>
+                        </div>
+                    </h:form>
+
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>
+

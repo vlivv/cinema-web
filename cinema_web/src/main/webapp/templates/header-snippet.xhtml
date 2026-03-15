@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xml:lang="#{facesContext.viewRoot.locale.language}"
+      lang="#{facesContext.viewRoot.locale.language}">
+
+<h:head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title><ui:insert name="title">#{txt['app.title']}</ui:insert></title>
+
+    <h:outputStylesheet library="template" name="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <h:outputStylesheet library="template" name="css/global.css" />
+    <h:outputStylesheet library="template" name="css/index.css" />
+
+    <link rel="stylesheet" type="text/css"
+          href="https://fonts.googleapis.com/css2?family=Platypi:ital,wght@0,300..800;1,300..800&amp;display=swap" />
+    <link rel="stylesheet" type="text/css"
+          href="https://fonts.googleapis.com/css2?family=Poppins&amp;display=swap" />
+
+    <h:outputScript library="template" name="js/bootstrap.bundle.min.js" />
+    <h:outputScript library="template" name="js/common.js" />
+</h:head>
+
+<h:body>
+
+    <div class="main_o main" style="background-image: url(#{resource['template:img/12.jpg']}); background-size: cover; background-attachment: fixed;">
+        <div class="main_o1 bg_back">
+
+            <section id="header">
+                <nav class="navbar navbar-expand-md navbar-light px_4" id="navbar_sticky">
+                    <div class="container-fluid">
+
+                        <a class="navbar-brand p-0 fw-bold text-white" href="public/home.xhtml">
+                            <i class="fa fa-modx col_oran"></i> #{txt['app.title']}
+                        </a>
+
+                        <button class="navbar-toggler"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent"
+                                aria-expanded="false"
+                                aria-label="#{txt['ui.nav.toggle']}">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                            <ul class="navbar-nav mb-0 ms-auto">
+                                <li class="nav-item">
+                                    <h:link outcome="/public/home" value="#{txt['nav.home']}"
+                                            styleClass="nav-link #{view.viewId.contains('home') ? 'active' : ''}" />
+                                </li>
+
+                                <li class="nav-item">
+                                    <h:link outcome="/public/screening" value="#{txt['nav.repertoire']}"
+                                            styleClass="nav-link #{view.viewId.contains('screening') ? 'active' : ''}" />
+                                </li>
+
+                                <li class="nav-item">
+                                    <h:link outcome="/public/movies" value="#{txt['nav.movies']}"
+                                            styleClass="nav-link #{view.viewId.contains('movies') ? 'active' : ''}" />
+                                </li>
+
+                                <li class="nav-item">
+                                    <h:link outcome="/public/contact" value="#{txt['nav.contact']}"
+                                            styleClass="nav-link #{view.viewId.contains('contact') ? 'active' : ''}" />
+                                </li>
+                            </ul>
+
+                            <ul class="navbar-nav mb-0 ms-auto">
+
+                                <li class="nav-item">
+                                    <h:link outcome="/public/login"
+                                            rendered="#{empty loginBB.user}"
+                                            styleClass="nav-link fs-5 drop_icon"
+                                            title="#{txt['nav.login']}">
+                                        <i class="fa fa-user text-white"></i>
+                                    </h:link>
+
+                                    <h:link outcome="/pages/user/account"
+                                            rendered="#{not empty loginBB.user}"
+                                            styleClass="nav-link fs-5 drop_icon"
+                                            title="#{txt['nav.account']}">
+                                        <i class="fa fa-user text-orange" style="color: #f28b24 !important;"></i>
+                                    </h:link>
+                                </li>
+
+                                <li class="nav-item">
+                                    <h:link outcome="/pages/admin/dashboard"
+                                            value="#{txt['nav.adminPanel']}"
+                                            rendered="#{not empty loginBB.user and loginBB.remoteClient.isInRole('admin')}"
+                                            styleClass="nav-link text-warning fw-bold" />
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </nav>
+            </section>
+
+            <section id="center" class="centre_o pt-5 pb-5">
+                <div class="container-xl">
+                    <div class="row centre_o1 text-center">
+                        <div class="col-md-12">
+                            <h1 class="text-white font_60">
+                                <ui:insert name="pageTitle">#{txt['ui.page']}</ui:insert>
+                            </h1>
+                            <h5 class="mb-0 mt-3 fw-normal col_oran">
+                                <a class="text-light" href="home.xhtml">#{txt['nav.home']}</a>
+                                <span class="mx-2 text-muted">/</span>
+                                <ui:insert name="pageTitle">#{txt['ui.page']}</ui:insert>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div class="border_dashed"></div>
+
+    <main>
+        <ui:insert name="content"/>
+    </main>
+
+    <ui:include src="/templates/footer-snippet.xhtml" />
+
+</h:body>
+</html>

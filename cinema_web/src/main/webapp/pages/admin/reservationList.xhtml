@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['admin.reservations.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['admin.reservations.title']}</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-5 mb-5">
+            <h:form id="resForm">
+                <f:metadata>
+                    <f:viewAction action="#{adminReservationListBB.load}" onPostback="false" />
+                </f:metadata>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">#{txt['admin.reservations.header']}</h2>
+                </div>
+
+                <p:panel styleClass="mb-4 border-0 shadow-sm custom-filter-panel">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <p:outputLabel for="emailFilter" value="#{txt['admin.reservations.filter.email']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+                            <p:inputText id="emailFilter" value="#{adminReservationListBB.filterEmail}"
+                                         styleClass="w-100"
+                                         placeholder="#{txt['admin.reservations.filter.emailPlaceholder']}"/>
+                        </div>
+
+                        <div class="col-md-3">
+                            <p:outputLabel for="statusFilter" value="#{txt['admin.reservations.filter.status']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+                            <p:selectOneMenu id="statusFilter" value="#{adminReservationListBB.filterStatus}" styleClass="w-100">
+                                <f:selectItem itemLabel="#{txt['admin.reservations.filter.allStatuses']}" itemValue="#{null}"/>
+                                <f:selectItem itemLabel="#{txt['reservation.status.Confirmed']}" itemValue="Confirmed"/>
+                                <f:selectItem itemLabel="#{txt['reservation.status.Cancelled']}" itemValue="Cancelled"/>
+                            </p:selectOneMenu>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="d-flex gap-2">
+                                <p:commandButton value="#{txt['ui.apply']}"
+                                                 action="#{adminReservationListBB.search}"
+                                                 update="resForm"
+                                                 icon="pi pi-search"
+                                                 styleClass="ui-button-primary shadow-sm px-4"/>
+
+                                <p:commandButton action="#{adminReservationListBB.clearFilters}"
+                                                 update="resForm"
+                                                 process="@this"
+                                                 icon="pi pi-refresh"
+                                                 styleClass="ui-button-secondary ui-button-outlined shadow-sm"
+                                                 title="#{txt['ui.reset']}"/>
+                            </div>
+                        </div>
+                    </div>
+                </p:panel>
+
+                <p:messages id="msg" globalOnly="true" closable="true">
+                    <p:autoUpdate />
+                </p:messages>
+
+                <p:dataTable id="reservationsTable" value="#{adminReservationListBB.reservations}" var="res" 
+                             styleClass="shadow-sm border-0 mt-3" 
+                             reflow="true" 
+                             emptyMessage="#{txt['admin.reservations.noData']}">
+
+                    <p:column headerText="#{txt['admin.reservations.table.id']}" style="width:80px;" styleClass="ps-4">
+                        <h:outputText value="#{res.reservationId}" styleClass="text-muted" />
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.reservations.table.user']}">
+                        <div class="fw-bold text-dark">#{res.user.login}</div>
+                        <div class="small text-muted">#{res.user.email}</div>
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.reservations.table.movie']}">
+                        <div class="fw-bold">#{res.screening.movie.title}</div>
+                        <div class="small text-muted">
+                            <h:outputText value="#{res.screening.startTime}">
+                                <f:convertDateTime pattern="dd.MM.yyyy HH:mm" />
+                            </h:outputText>
+                        </div>
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.reservations.table.amount']}">
+                        <h:outputText value="#{res.totalAmount} #{txt['admin.reservations.currency']}" styleClass="fw-bold text-dark" />
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.reservations.table.status']}" styleClass="text-center">
+                        <span class="badge #{res.status == 'Confirmed' ? 'bg-success' : (res.status == 'Cancelled' ? 'bg-danger' : 'bg-warning')} shadow-sm d-inline-block"
+                              style="min-width: 100px; text-transform: uppercase; font-weight: bold; padding: 0.5em 0.7em;">
+                            #{txt['reservation.status.'.concat(res.status)]}
+                        </span>
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.reservations.table.actions']}" styleClass="text-end pe-4">
+                        <p:commandButton action="#{adminReservationListBB.cancelReservation(res)}"
+                                         rendered="#{res.status != 'Cancelled'}"
+                                         value="#{txt['admin.reservations.cancel']}"
+                                         update="resForm"
+                                         icon="pi pi-ban"
+                                         styleClass="ui-button-danger ui-button-sm shadow-sm">
+                            <p:confirm header="#{txt['admin.reservations.confirmCancel']}" 
+                                       message="#{txt['admin.reservations.confirmCancel']} ##{res.reservationId}?" 
+                                       icon="pi pi-exclamation-triangle" />
+                        </p:commandButton>
+
+                        <h:outputText value="#{txt['admin.reservations.noActions']}"
+                                      rendered="#{res.status == 'Cancelled'}"
+                                      styleClass="text-muted" />
+                    </p:column>
+                </p:dataTable>
+
+                <div class="d-flex justify-content-center mt-4">
+                    <h:panelGroup rendered="#{adminReservationListBB.totalPages > 1}" styleClass="pagination-container">
+                        <p:commandButton action="#{adminReservationListBB.prevPage}" 
+                                         icon="pi pi-angle-left" 
+                                         update="resForm"
+                                         disabled="#{not adminReservationListBB.hasPrev}"
+                                         styleClass="ui-button-flat ui-button-plain shadow-sm mx-1"/>
+
+                        <ui:repeat value="#{adminReservationListBB.pageNumbers}" var="p">
+                            <p:commandButton action="#{adminReservationListBB.setPage(p)}" 
+                                             value="#{p}"
+                                             update="resForm"
+                                             styleClass="mx-1 shadow-sm #{adminReservationListBB.page == p ? 'ui-button-warning' : 'ui-button-flat ui-button-plain'}"
+                                             style="#{adminReservationListBB.page == p ? 'background-color: #e36015 !important; border-color: #e36015 !important;' : ''}"/>
+                        </ui:repeat>
+
+                        <p:commandButton action="#{adminReservationListBB.nextPage}" 
+                                         icon="pi pi-angle-right" 
+                                         update="resForm"
+                                         disabled="#{not adminReservationListBB.hasNext}"
+                                         styleClass="ui-button-flat ui-button-plain shadow-sm mx-1"/>
+                    </h:panelGroup>
+                </div>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                    <p:commandButton value="#{txt['ui.no']}" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                    <p:commandButton value="#{txt['ui.yes']}" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+                </p:confirmDialog>
+
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

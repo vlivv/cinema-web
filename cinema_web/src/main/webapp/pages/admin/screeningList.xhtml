@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['admin.screenings.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['admin.screenings.title']}</ui:define>
+
+    <ui:define name="content">
+        <div class="container mt-5 mb-5">
+            <h:form id="listForm">
+                <f:metadata>
+                    <f:viewAction action="#{adminScreeningListBB.load}" onPostback="false" />
+                </f:metadata>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">#{txt['admin.screenings.header']}</h2>
+                    <p:button outcome="/pages/admin/screeningEdit.xhtml"
+                              value="#{txt['admin.screenings.addNew']}"
+                              icon="pi pi-plus-circle"
+                              styleClass="ui-button-success shadow-sm">
+                        <f:param name="id" value="0"/>
+                    </p:button>
+                </div>
+
+                <p:panel styleClass="mb-4 border-0 shadow-sm bg-light">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <p:outputLabel for="movieFilter" value="#{txt['admin.screenings.filter.movie']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+            <p:selectOneMenu id="movieFilter" value="#{adminScreeningListBB.filterMovieId}" styleClass="w-100">
+                <f:selectItem itemLabel="#{txt['admin.screenings.filter.allMovies']}" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{adminScreeningListBB.movies}" var="m" itemValue="#{m.movieId}" itemLabel="#{m.title}"/>
+            </p:selectOneMenu>
+        </div>
+
+        <div class="col-md-4">
+            <p:outputLabel for="hallFilter" value="#{txt['admin.screenings.filter.hall']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+            <p:selectOneMenu id="hallFilter" value="#{adminScreeningListBB.filterHallId}" styleClass="w-100">
+                <f:selectItem itemLabel="#{txt['admin.screenings.filter.allHalls']}" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{adminScreeningListBB.halls}" var="h" itemValue="#{h.hallId}" itemLabel="#{h.name}"/>
+            </p:selectOneMenu>
+        </div>
+
+        <div class="col-md-2">
+            <p:outputLabel for="pageSize" value="#{txt['admin.screenings.filter.size']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+            <p:selectOneMenu id="pageSize" value="#{adminScreeningListBB.pageSize}" styleClass="w-100">
+                <f:selectItem itemValue="5" itemLabel="5"/>
+                <f:selectItem itemValue="10" itemLabel="10"/>
+                <f:selectItem itemValue="20" itemLabel="20"/>
+                <p:ajax listener="#{adminScreeningListBB.search()}" update="listForm"/>
+            </p:selectOneMenu>
+        </div>
+
+        <div class="col-md-5">
+            <p:outputLabel for="dateFrom" value="#{txt['admin.screenings.filter.from']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+            <p:datePicker id="dateFrom" value="#{adminScreeningListBB.filterFrom}" 
+                          pattern="yyyy-MM-dd" showIcon="true" styleClass="w-100" inputStyleClass="form-control"
+                          placeholder="#{txt['admin.screenings.filter.datePlaceholder']}"/>
+        </div>
+
+        <div class="col-md-5">
+            <p:outputLabel for="dateTo" value="#{txt['admin.screenings.filter.to']}" styleClass="small fw-bold text-muted d-block mb-1"/>
+            <p:datePicker id="dateTo" value="#{adminScreeningListBB.filterTo}" 
+                          pattern="yyyy-MM-dd" showIcon="true" styleClass="w-100" inputStyleClass="form-control"
+                          placeholder="#{txt['admin.screenings.filter.datePlaceholder']}"/>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2 align-items-end justify-content-end">
+            <p:commandButton value="#{txt['admin.screenings.filter.apply']}"
+                             action="#{adminScreeningListBB.firstPage}"
+                             update="listForm"
+                             icon="pi pi-search"
+                             styleClass="ui-button-primary shadow-sm flex-grow-1"
+                             style="height: 38px;"/>
+
+            <p:commandButton action="#{adminScreeningListBB.clearFilters}"
+                             update="listForm"
+                             process="@this"
+                             icon="pi pi-refresh"
+                             styleClass="ui-button-secondary ui-button-outlined shadow-sm"
+                             style="height: 38px; min-width: 45px;"
+                             title="#{txt['admin.screenings.filter.resetTitle']}"/>
+        </div>
+
+        <div class="col-12 mt-2">
+            <div class="d-flex align-items-center">
+                <p:inputSwitch id="futureOnly" value="#{adminScreeningListBB.futureOnly}">
+                    <p:ajax listener="#{adminScreeningListBB.search()}" update="listForm"/>
+                </p:inputSwitch>
+                <p:outputLabel for="futureOnly" value="#{txt['admin.screenings.filter.futureOnly']}" styleClass="fw-bold text-muted ms-2"/>
+            </div>
+        </div>
+    </div>
+</p:panel>
+
+                <p:messages id="messages" closable="true">
+                    <p:autoUpdate />
+                </p:messages>
+
+                <p:dataTable id="screeningsTable" value="#{adminScreeningListBB.screenings}" var="sc" 
+                             styleClass="shadow-sm border-0" 
+                             reflow="true" 
+                             emptyMessage="#{txt['admin.screenings.empty']}">
+
+                    <p:column headerText="#{txt['admin.screenings.table.id']}" style="width:80px;" styleClass="ps-4">
+                        <h:outputText value="#{sc.screeningId}" styleClass="text-muted" />
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.screenings.table.movie']}">
+                        <div class="fw-bold text-dark">#{sc.movie.title}</div>
+                        <div class="small text-muted">#{sc.movie.genre}</div>
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.screenings.table.hall']}">
+                        <p:tag styleClass="border" severity="info" value="#{txt['admin.screenings.hallPrefix']} #{sc.cinemaHall.hallId}" />
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.screenings.table.startTime']}">
+                        <h:outputText value="#{sc.startTime}">
+                            <f:convertDateTime pattern="yyyy-MM-dd HH:mm" timeZone="Europe/Warsaw" />
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.screenings.table.price']}">
+                        <h:outputText value="#{sc.basePrice} #{txt['admin.screenings.currency']}" styleClass="fw-bold" />
+                    </p:column>
+
+                    <p:column headerText="#{txt['admin.screenings.table.actions']}" styleClass="text-end pe-4">
+                        <div class="d-flex justify-content-end gap-2">
+                            <p:button outcome="/pages/admin/screeningEdit.xhtml"
+                                      icon="pi pi-pencil"
+                                      styleClass="ui-button-sm ui-button-info shadow-sm"
+                                      title="#{txt['admin.screenings.edit']}">
+                                <f:param name="id" value="#{sc.screeningId}" />
+                            </p:button>
+
+                            <p:commandButton action="#{adminScreeningListBB.delete(sc)}"
+                                             update="listForm"
+                                             icon="pi pi-trash"
+                                             styleClass="ui-button-sm ui-button-secondary shadow-sm"
+                                             title="#{txt['admin.screenings.delete']}">
+                                <p:confirm header="#{txt['admin.screenings.confirmDelete']}" 
+                                           message="#{txt['admin.screenings.confirmDelete']} #{sc.movie.title}?" 
+                                           icon="pi pi-exclamation-triangle" />
+                            </p:commandButton>
+                        </div>
+                    </p:column>
+                </p:dataTable>
+
+                <div class="d-flex justify-content-center mt-4">
+                    <h:panelGroup rendered="#{adminScreeningListBB.totalPages > 1}">
+                        <p:commandButton action="#{adminScreeningListBB.prevPage}" 
+                                         icon="pi pi-angle-left" 
+                                         update="listForm"
+                                         disabled="#{not adminScreeningListBB.hasPrev}"
+                                         styleClass="ui-button-flat ui-button-plain shadow-sm mx-1"/>
+
+                        <ui:repeat value="#{adminScreeningListBB.pageNumbers}" var="p">
+                            <p:commandButton action="#{adminScreeningListBB.setPage(p)}" 
+                                             value="#{p}"
+                                             update="listForm"
+                                             styleClass="mx-1 shadow-sm #{adminScreeningListBB.page == p ? 'ui-button-warning' : 'ui-button-flat ui-button-plain'}"
+                                             style="#{adminScreeningListBB.page == p ? 'background-color: #e36015 !important; border-color: #e36015 !important; color: white;' : ''}"/>
+                        </ui:repeat>
+
+                        <p:commandButton action="#{adminScreeningListBB.nextPage}" 
+                                         icon="pi pi-angle-right" 
+                                         update="listForm"
+                                         disabled="#{not adminScreeningListBB.hasNext}"
+                                         styleClass="ui-button-flat ui-button-plain shadow-sm mx-1"/>
+                    </h:panelGroup>
+                </div>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                    <p:commandButton value="#{txt['ui.no']}" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+                    <p:commandButton value="#{txt['ui.yes']}" type="button" styleClass="ui-confirmdialog-yes ui-button-danger" />
+                </p:confirmDialog>
+
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

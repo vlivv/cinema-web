@@ -1,0 +1,183 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+    <section id="footer" class="p_3 bg-black">
+        <div class="container-xl">
+
+            <div class="footer_1 row pb-4">
+                <div class="col-md-3">
+                    <div class="footer_1l">
+                        <h4 class="mb-0">
+                            
+                        </h4>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <div class="footer_1r text-end">
+                        <ul class="mb-0">
+                            <li class="d-inline-block">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.help']}</a>
+                            </li>
+
+                            <li class="d-inline-block text-white-50">/</li>
+
+                            <li class="d-inline-block me-2">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.privacyPolicy']}</a>
+                            </li>
+
+                            <li class="d-inline-block">
+                                <a class="social_icon" href="#" aria-label="Twitter">
+                                    <i class="fa fa-twitter"></i>
+                                </a>
+                            </li>
+
+                            <li class="d-inline-block">
+                                <a class="social_icon" href="#" aria-label="Facebook">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                            </li>
+
+                            <li class="d-inline-block">
+                                <a class="social_icon" href="#" aria-label="Instagram">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                            </li>
+
+                            <li class="d-inline-block">
+                                <a class="social_icon" href="#" aria-label="Pinterest">
+                                    <i class="fa fa-pinterest"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer_2 row mt-4">
+
+                <div class="col-md-3">
+                    <div class="footer_2i">
+                        
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="footer_2i">
+                        <h5 class="col_oran mb-4">#{txt['footer.movies.title']}</h5>
+
+                        <div class="row footer_1ism">
+                            <h6 class="fw-normal col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.action']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.adventure']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.animation']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.thriller']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.crime']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6 mb-0">
+                                <a class="text-white-50 a_tag" href="#">#{txt['genre.comedy']}</a>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="footer_2i">
+                        <h5 class="col_oran mb-4">#{txt['footer.links.title']}</h5>
+
+                        <div class="row footer_1ism">
+                            <h6 class="fw-normal col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.about']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.account']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.news']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.events']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.privacy']}</a>
+                            </h6>
+
+                            <h6 class="fw-normal mt-2 col-md-12 col-6 mb-0">
+                                <a class="text-white-50 a_tag" href="#">#{txt['footer.links.contact']}</a>
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="footer_2i">
+                        <h5 class="col_oran mb-4">#{txt['footer.newsletter.title']}</h5>
+                        <p class="text-white-50">#{txt['footer.newsletter.desc']}</p>
+
+                        <div class="input-group bg-white">
+                            <input type="text"
+                                   class="form-control bg-transparent rounded-0 border-0"
+                                   placeholder="#{txt['footer.newsletter.emailPlaceholder']}" />
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary bg-transparent rounded-0 border-0 col_oran p-3"
+                                        type="button"
+                                        aria-label="#{txt['footer.newsletter.submit']}">
+                                    <i class="fa fa-location-arrow"></i>
+                                </button>
+                            </span>
+                        </div>
+
+                        <div class="form-check mt-3 text-white-50">
+                            <input class="form-check-input"
+                                   id="flexCheckDefault"
+                                   type="checkbox"
+                                   value="" />
+                            <label class="form-check-label" for="flexCheckDefault">
+                                #{txt['footer.newsletter.terms']}
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="footer_b" class="pt-3 pb-3 bg-dark">
+        <div class="container-xl">
+            <div class="footer_b1 row text-center">
+                <div class="col-md-12">
+                    <p class="mb-0 text-white-50">
+                        #{txt['footer.copyright.before']}
+                        <a class="col_oran fw-bold"
+                           href="http://www.templateonweb.com">
+                            #{txt['footer.copyright.designBy']}
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</ui:composition>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{movieDetailsBB.movie.title}</ui:define>
+    <ui:define name="pageTitle">#{movieDetailsBB.movie.title}</ui:define>
+
+    <ui:define name="content">
+        <section id="detail" class="p_3">
+            <div class="container-xl">
+
+                <div class="detail_1 row">
+                    <div class="col-md-12">
+                        <div class="detail_1l">
+                            <h2><h:outputText value="#{movieDetailsBB.movie.title}" /></h2>
+                            <h6 class="mb-0 text-muted">
+                                <h:outputText value="#{movieDetailsBB.movie.genre}" />
+                                <h:outputText value=" / " />
+                                <h:outputText value="#{movieDetailsBB.movie.durationMin} #{txt['movieDetails.minutes']}" />
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail_2 row mt-4">
+                    <div class="col-md-4">
+                        <div class="grid clearfix">
+                            <figure class="effect-jazz mb-0">
+                                <h:graphicImage value="#{movieDetailsBB.movie.posterUrl}"
+                                                rendered="#{not empty movieDetailsBB.movie.posterUrl}"
+                                                height="530" styleClass="w-100" alt="#{txt['movieDetails.posterAlt']}" />
+                                <h:graphicImage library="template" name="img/45.jpg"
+                                                rendered="#{empty movieDetailsBB.movie.posterUrl}"
+                                                height="530" styleClass="w-100" alt="#{txt['movieDetails.defaultPosterAlt']}" />
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="detail_2r position-relative">
+                            <h:panelGroup rendered="#{not empty movieDetailsBB.movie.trailerUrl}">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="#{movieDetailsBB.movie.trailerUrl}"
+                                            title="#{txt['movieDetails.trailerTitle']}"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen="true"
+                                            style="width: 100%; height: 530px;">
+                                    </iframe>
+                                </div>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{empty movieDetailsBB.movie.trailerUrl}">
+                                <div class="detail_2ri">
+                                    <h:graphicImage library="template" name="img/13.jpg" height="530" styleClass="w-100" alt="#{txt['movieDetails.bannerAlt']}" />
+                                </div>
+                            </h:panelGroup>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail_3 row mt-4">
+                    <div class="col-md-4">
+                        <div class="detail_3l">
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.description']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.description}" />
+                            </h6>
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.cast']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.cast}" />
+                            </h6>
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.director']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.director}" />
+                            </h6>
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.language']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.language}" />
+                            </h6>
+
+                            <h:panelGroup rendered="#{not empty movieDetailsBB.movie.releaseDate}">
+                                <h6 class="mb-3 text-muted">
+                                    <span class="fw-bold text-black me-4">#{txt['movieDetails.releaseDate']}:</span>
+                                    <h:outputText value="#{movieDetailsBB.movie.releaseDate}">
+                                        <!-- było locale="en" -> teraz z przeglądarki -->
+                                        <f:convertDateTime pattern="MMMM d, yyyy" locale="#{facesContext.viewRoot.locale}" />
+                                    </h:outputText>
+                                </h6>
+                            </h:panelGroup>
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.rating']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.ageRating}" />
+                            </h6>
+
+                            <h6 class="mb-3 text-muted">
+                                <span class="fw-bold text-black me-4">#{txt['movieDetails.genre']}:</span>
+                                <h:outputText value="#{movieDetailsBB.movie.genre}" />
+                            </h6>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="booking-section bg-light p-4 rounded shadow-sm">
+                            <h4 class="fw-bold mb-4">#{txt['movieDetails.getTickets']}</h4>
+
+                            <h:form id="calendarForm">
+                                <div class="date-picker d-flex justify-content-center mb-4 overflow-auto pb-2">
+                                    <ui:repeat value="#{movieDetailsBB.availableDates}" var="date">
+                                        <h:commandLink action="#{movieDetailsBB.setSelectedDate(date)}"
+                                                       styleClass="btn #{movieDetailsBB.isDateSelected(date) ? 'btn-orange' : 'btn-outline-dark'} me-2 p-2 text-center"
+                                                       style="min-width: 70px; display: inline-block;
+                                                              #{movieDetailsBB.isDateSelected(date) ? 'background-color: #f28b24 !important; color: white !important; border-color: #f28b24 !important;' : 'color: black !important;'}">
+                                            <f:ajax execute="@this" render="@form :screeningsForm" />
+                                            <div class="text-uppercase" style="font-size: 0.7rem;">
+                                                <h:outputText value="#{date}">
+                                                    <!-- było locale="en" -> teraz z przeglądarki -->
+                                                    <f:convertDateTime pattern="EEE" locale="#{facesContext.viewRoot.locale}" />
+                                                </h:outputText>
+                                            </div>
+                                            <div class="fw-bold" style="font-size: 1rem;">
+                                                <h:outputText value="#{date}">
+                                                    <f:convertDateTime pattern="dd/MM" />
+                                                </h:outputText>
+                                            </div>
+                                        </h:commandLink>
+                                    </ui:repeat>
+                                </div>
+                            </h:form>
+
+                            <h:form id="screeningsForm">
+                                <h:panelGroup id="screenings-group">
+                                    <div class="screenings-list mt-3">
+                                        <h6 class="fw-bold border-bottom text-center pb-2">
+                                            #{txt['movieDetails.time']}
+                                        </h6>
+
+                                        <div class="d-flex flex-wrap justify-content-center mt-3">
+                                            <ui:repeat value="#{movieDetailsBB.filteredScreenings}" var="s">
+                                                <h:commandLink action="#{reservationBB.start(s.screeningId)}"
+                                                               disabled="#{movieDetailsBB.isPast(s.startTime)}"
+                                                               styleClass="btn me-2 mb-2 px-4 py-2 fw-bold shadow-sm #{movieDetailsBB.isPast(s.startTime) ? 'btn-secondary opacity-50' : 'btn-orange'}"
+                                                               style="#{movieDetailsBB.isPast(s.startTime) ? 'cursor: not-allowed;' : 'color: white !important; background-color: #f28b24 !important; border-color: #f28b24 !important;'}">
+                                                    <h:outputText value="#{s.startTime}">
+                                                        <f:convertDateTime pattern="HH:mm" timeZone="Europe/Warsaw" />
+                                                    </h:outputText>
+                                                </h:commandLink>
+                                            </ui:repeat>
+                                        </div>
+
+                                        <h:panelGroup rendered="#{empty movieDetailsBB.filteredScreenings}">
+                                            <div class="text-center">
+                                                <p class="text-muted italic small mt-2">
+                                                    #{txt['movieDetails.noScreenings']}
+                                                </p>
+                                            </div>
+                                        </h:panelGroup>
+                                    </div>
+                                </h:panelGroup>
+                            </h:form>
+                        </div>
+                    </div>
+
+                    <hr class="mt-5 mb-4" style="border-top: 1px solid #dee2e6; opacity: 1;" />
+
+                    <div class="story-section">
+                        <h3 class="fw-bold mb-3">#{txt['movieDetails.storyLine']}</h3>
+                        <p class="text-muted" style="line-height: 1.6; text-align: justify;">
+                            <h:outputText value="#{movieDetailsBB.movie.plot}" />
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </ui:define>
+</ui:composition>

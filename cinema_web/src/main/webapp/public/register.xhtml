@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['register.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['register.title']}</ui:define>
+
+    <ui:define name="content">
+
+        <section id="login" class="p_3">
+            <div class="container-xl">
+                <div class="row login_1">
+                    <div class="col-md-12">
+
+                        <div class="login_1m p-5 px-4 w-50 mx-auto bg-light">
+
+                            <h:messages globalOnly="true"
+                                        styleClass="mb-3"
+                                        infoClass="alert alert-success"
+                                        errorClass="alert alert-danger" />
+
+                            <h:form>
+
+                                <h6 class="mb-3 fw-bold">#{txt['register.username.label']}</h6>
+                                <h:inputText value="#{registerBB.login}" styleClass="form-control">
+                                    <f:passThroughAttribute name="placeholder" value="#{txt['register.username.placeholder']}"/>
+                                </h:inputText>
+
+                                <h6 class="mb-3 fw-bold mt-4">#{txt['register.email.label']}</h6>
+                                <h:inputText value="#{registerBB.email}" styleClass="form-control">
+                                    <f:passThroughAttribute name="placeholder" value="#{txt['register.email.placeholder']}"/>
+                                </h:inputText>
+
+                                <h6 class="mb-3 fw-bold mt-4">#{txt['register.password.label']}</h6>
+                                <h:inputSecret value="#{registerBB.pass}" styleClass="form-control">
+                                    <f:passThroughAttribute name="placeholder" value="#{txt['register.password.placeholder']}"/>
+                                </h:inputSecret>
+
+                                <h6 class="mb-3 fw-bold mt-4">#{txt['register.password2.label']}</h6>
+                                <h:inputSecret value="#{registerBB.pass2}" styleClass="form-control">
+                                    <f:passThroughAttribute name="placeholder" value="#{txt['register.password2.placeholder']}"/>
+                                </h:inputSecret>
+
+                                <h:commandButton value="#{txt['register.signup']}"
+                                                 action="#{registerBB.doRegister}"
+                                                 styleClass="button d-block text-center w-100 mt-4"/>
+
+                                <p class="mt-3 mb-0 text-center">
+                                    #{txt['register.haveAccount']}
+                                    <a class="fw-bold col_oran" href="#{request.contextPath}/public/login.xhtml">
+                                        #{txt['register.loginLink']}
+                                    </a>
+                                </p>
+
+                            </h:form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </ui:define>
+</ui:composition>
+

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                template="/templates/header-snippet.xhtml">
+
+  <ui:define name="title">#{txt['admin.movieEdit.title']}</ui:define>
+  <ui:define name="pageTitle">#{txt['admin.movieEdit.title']}</ui:define>
+
+  <ui:define name="content">
+
+    <div class="container mt-5 mb-5">
+      <h:form>
+        <f:metadata>
+          <f:viewParam name="id" value="#{adminMovieEditBB.id}" />
+          <f:viewAction action="#{adminMovieEditBB.load}" onPostback="false" />
+        </f:metadata>
+
+
+        <h:inputHidden value="#{adminMovieEditBB.movie.movieId}" />
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">
+              <h:outputText value="#{adminMovieEditBB.editMode ? txt['admin.movieEdit.header.edit'] : txt['admin.movieEdit.header.add']}"/>
+            </h3>
+
+            <h:messages styleClass="alert alert-info" />
+
+            <div class="mb-3">
+              <label class="form-label">#{txt['admin.movieEdit.field.title']}</label>
+              <h:inputText value="#{adminMovieEditBB.movie.title}" required="true" styleClass="form-control"/>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.duration']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.durationMin}" required="true" styleClass="form-control"/>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.genre']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.genre}" styleClass="form-control"/>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.ageRating']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.ageRating}" styleClass="form-control"/>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">#{txt['admin.movieEdit.field.description']}</label>
+              <h:inputTextarea value="#{adminMovieEditBB.movie.description}" styleClass="form-control" rows="2"/>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">#{txt['admin.movieEdit.field.plot']}</label>
+              <h:inputTextarea value="#{adminMovieEditBB.movie.plot}" styleClass="form-control" rows="6"/>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.posterUrl']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.posterUrl}" styleClass="form-control"/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.trailerUrl']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.trailerUrl}" styleClass="form-control"/>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.director']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.director}" styleClass="form-control"/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.movieEdit.field.language']}</label>
+                <h:inputText value="#{adminMovieEditBB.movie.language}" styleClass="form-control"/>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">#{txt['admin.movieEdit.field.cast']}</label>
+              <h:inputTextarea value="#{adminMovieEditBB.movie.cast}" styleClass="form-control" rows="2"/>
+            </div>
+
+            <div class="d-flex gap-2">
+              <h:commandButton value="#{txt['ui.save']}" action="#{adminMovieEditBB.save}"
+                               styleClass="btn fw-bold px-4 py-2 text-white"
+                               style="background-color:#e36015;border-color:#e36015;"/>
+              <h:link outcome="/pages/admin/movieList.xhtml" styleClass="btn btn-outline-secondary fw-bold px-4 py-2">
+                #{txt['ui.cancel']}
+              </h:link>
+            </div>
+
+          </div>
+        </div>
+      </h:form>
+    </div>
+
+  </ui:define>
+</ui:composition>

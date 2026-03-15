@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                template="/templates/header-snippet.xhtml">
+
+  <ui:define name="title">#{txt['admin.screeningEdit.title']}</ui:define>
+  <ui:define name="pageTitle">#{txt['admin.screeningEdit.title']}</ui:define>
+
+  <ui:define name="content">
+
+    <div class="container mt-5 mb-5">
+      <h:form id="screeningEditForm">
+        <f:metadata>
+          <f:viewParam name="id" value="#{adminScreeningEditBB.id}" />
+          <f:viewAction action="#{adminScreeningEditBB.load}" onPostback="false" />
+        </f:metadata>
+
+        <h:inputHidden value="#{adminScreeningEditBB.screening.screeningId}" />
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">
+              <h:outputText value="#{adminScreeningEditBB.id == 0 ? txt['admin.screeningEdit.header.add'] : txt['admin.screeningEdit.header.edit']}"/>
+            </h3>
+
+            <h:messages styleClass="alert alert-info" />
+
+            <div class="mb-3">
+              <label class="form-label">#{txt['admin.screeningEdit.movie']} *</label>
+              <h:selectOneMenu value="#{adminScreeningEditBB.selectedMovieId}" required="true" styleClass="form-select">
+                <f:selectItem itemLabel="#{txt['admin.screeningEdit.movie.placeholder']}" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{adminScreeningEditBB.movies}" var="m"
+                               itemValue="#{m.movieId}" itemLabel="#{m.title}"/>
+              </h:selectOneMenu>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.screeningEdit.hall']} *</label>
+                <h:selectOneMenu value="#{adminScreeningEditBB.selectedHallId}" required="true" styleClass="form-select">
+                  <f:selectItem itemLabel="#{txt['admin.screeningEdit.hall.placeholder']}" itemValue="#{null}" noSelectionOption="true"/>
+                  <f:selectItems value="#{adminScreeningEditBB.halls}" var="hall"
+                                 itemValue="#{hall.hallId}" itemLabel="#{hall.name}"/>
+                </h:selectOneMenu>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">#{txt['admin.screeningEdit.basePrice']}</label>
+                <h:inputText value="#{adminScreeningEditBB.screening.basePrice}"
+                             styleClass="form-control"
+                             placeholder="#{txt['admin.screeningEdit.basePrice.placeholder']}"/>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">#{txt['admin.screeningEdit.startTime']} *</label>
+              <h:inputText value="#{adminScreeningEditBB.startTimeText}" required="true"
+                           styleClass="form-control"
+                           placeholder="#{txt['admin.screeningEdit.startTime.placeholder']}"/>
+              <div class="form-text">#{txt['admin.screeningEdit.startTime.help']}</div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <h:commandButton value="#{txt['ui.save']}" action="#{adminScreeningEditBB.save}"
+                               styleClass="btn fw-bold px-4 py-2 text-white"
+                               style="background-color:#e36015; border-color:#e36015;"/>
+
+              <h:link outcome="/pages/admin/screeningList.xhtml"
+                      styleClass="btn btn-outline-secondary fw-bold px-4 py-2">
+                #{txt['ui.cancel']}
+              </h:link>
+            </div>
+
+          </div>
+        </div>
+      </h:form>
+    </div>
+
+  </ui:define>
+</ui:composition>

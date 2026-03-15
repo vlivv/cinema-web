@@ -1,0 +1,18 @@
+# Eclipse
+.metadata
+.settings
+.classpath
+.project
+
+# build
+bin/
+target/
+build/
+
+# server
+standalone/
+deployments/
+
+# system
+.DS_Store
+Thumbs.db

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                template="/templates/header-snippet.xhtml">
+
+  <ui:define name="title">Admin - User</ui:define>
+  <ui:define name="pageTitle">Admin - User</ui:define>
+
+  <ui:define name="content">
+
+    <div class="container mt-5 mb-5">
+      <h:form id="userEditForm">
+
+        <f:metadata>
+          <f:viewParam name="id" value="#{adminUserEditBB.id}" />
+          <f:viewAction action="#{adminUserEditBB.load}" onPostback="false" />
+        </f:metadata>
+
+        <h:inputHidden value="#{adminUserEditBB.id}" />
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">
+              <h:outputText value="#{adminUserEditBB.id == 0 ? 'Add User' : 'Edit User'}"/>
+            </h3>
+
+            <h:messages styleClass="alert alert-info" />
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Login *</label>
+                <!-- Jeśli w encji masz login, to w bean możesz mapować do username -->
+                <h:inputText value="#{adminUserEditBB.login}" required="true"
+                             styleClass="form-control" placeholder="login"/>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email *</label>
+                <h:inputText value="#{adminUserEditBB.email}" required="true"
+                             styleClass="form-control" placeholder="email@example.com"/>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Role *</label>
+              <h:selectOneMenu value="#{adminUserEditBB.selectedRole}" required="true"
+                               styleClass="form-select">
+                <f:selectItem itemLabel="-- select role --" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItem itemLabel="admin" itemValue="admin"/>
+                <f:selectItem itemLabel="menager" itemValue="menager"/>
+                <f:selectItem itemLabel="user" itemValue="user"/>
+              </h:selectOneMenu>
+              <div class="form-text">Role can only be changed (no adding/removing).</div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <h:commandButton value="Save" action="#{adminUserEditBB.save}"
+                               styleClass="btn fw-bold px-4 py-2 text-white"
+                               style="background-color:#e36015; border-color:#e36015;"/>
+
+              <h:link outcome="/pages/admin/userList.xhtml"
+                      styleClass="btn btn-outline-secondary fw-bold px-4 py-2">
+                Cancel
+              </h:link>
+            </div>
+
+          </div>
+        </div>
+
+      </h:form>
+    </div>
+
+  </ui:define>
+</ui:composition>

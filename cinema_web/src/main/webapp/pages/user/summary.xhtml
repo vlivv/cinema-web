@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['confirm.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['confirm.title']}</ui:define>
+
+    <ui:define name="content">
+        <div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+            <div class="card shadow-lg border-0 p-4" style="max-width: 400px; width: 100%; border-radius: 15px;">
+                <div class="card-body text-center">
+
+                    <div class="mb-3">
+                        <i class="pi pi-ticket text-muted" style="font-size: 2rem;"></i>
+                    </div>
+
+                    <h2 class="fw-light mb-4">#{txt['confirm.reservation']}</h2>
+
+                    <div class="py-4 mb-4 border-top border-bottom">
+                        <p class="text-uppercase text-muted small mb-1" style="letter-spacing: 2px;">
+                            #{txt['confirm.seatsSelected']}
+                        </p>
+                        <h1 class="display-3 fw-bold m-0">#{reservationBB.selectedCount}</h1>
+                    </div>
+
+                    <h:form>
+                        <div class="d-grid gap-3">
+                            <h:commandButton action="#{reservationBB.confirmReservation}"
+                                             value="#{txt['confirm.confirmBtn']}"
+                                             styleClass="btn btn-success btn-lg py-3 shadow-sm"
+                                             style="border-radius: 10px; font-weight: 600;" />
+
+                            <h:commandButton action="#{reservationBB.cancelReservation}"
+                                             value="#{txt['confirm.cancelBtn']}"
+                                             styleClass="btn btn-danger btn-lg py-3 shadow-sm"
+                                             style="border-radius: 10px; font-weight: 600;" />
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

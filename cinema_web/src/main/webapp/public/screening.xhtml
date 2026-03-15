@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        template="/templates/header-snippet.xhtml">
+
+    <ui:define name="title">#{txt['repertoire.title']}</ui:define>
+    <ui:define name="pageTitle">#{txt['repertoire.title']}</ui:define>
+
+    <ui:define name="content">
+        <style>
+            .btn-orange { background-color: #f28b24 !important; color: white !important; border-color: #f28b24 !important; }
+            .btn-orange:hover { background-color: #d97a1d !important; }
+            .opacity-50 { opacity: 0.5; filter: grayscale(1); }
+
+            .movie-card {
+                border-radius: 15px;
+                max-width: 950px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .poster-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                min-height: 320px;
+            }
+
+            .col_oran { color: #f28b24; }
+            .flex-grow-1 { flex-grow: 1; }
+        </style>
+
+        <div class="bg-white shadow-sm border-bottom sticky-top py-3 text-center">
+            <div class="container-xl">
+                <h:form id="calendarForm">
+                    <div class="d-flex justify-content-center overflow-auto pb-2">
+                        <ui:repeat value="#{movieBB.availableDates}" var="date">
+                            <h:commandLink action="#{movieBB.setSelectedDate(date)}"
+                                           styleClass="btn #{movieBB.isDateSelected(date) ? 'btn-orange' : 'btn-outline-dark'} me-2 p-2 text-center"
+                                           style="min-width: 75px; display: inline-block;
+                                                  #{movieBB.isDateSelected(date) ? 'background-color: #f28b24 !important; color: white !important; border-color: #f28b24 !important;' : 'color: black !important;'}">
+                                <f:ajax execute="@this" render=":repertoireContent @form" />
+
+                                <div class="text-uppercase" style="font-size: 0.7rem;">
+                                    <h:outputText value="#{date}">
+                                        <!-- było locale="en" -> teraz z przeglądarki -->
+                                        <f:convertDateTime pattern="EEE" locale="#{facesContext.viewRoot.locale}" />
+                                    </h:outputText>
+                                </div>
+
+                                <div class="fw-bold" style="font-size: 1rem;">
+                                    <h:outputText value="#{date}">
+                                        <f:convertDateTime pattern="dd/MM" />
+                                    </h:outputText>
+                                </div>
+                            </h:commandLink>
+                        </ui:repeat>
+                    </div>
+                </h:form>
+            </div>
+        </div>
+
+        <h:panelGroup id="repertoireContent">
+            <section class="py-5 bg-light min-vh-100">
+                <div class="container-xl">
+
+                    <h:form id="repertoireForm">
+                        <ui:repeat value="#{movieBB.filteredMovies}" var="movie">
+                            <div class="card shadow-sm border-0 mb-5 overflow-hidden movie-card">
+                                <div class="row g-0">
+                                    <div class="col-md-3">
+                                        <img src="#{movie.posterUrl}" class="poster-img" alt="#{txt['repertoire.posterAlt']}" />
+                                    </div>
+
+                                    <div class="col-md-9 d-flex flex-column bg-white">
+                                        <div class="card-body p-4 d-flex flex-column h-100">
+
+                                            <div class="mb-2">
+                                                <h2 class="fw-bold mb-1">#{movie.title}</h2>
+                                                <h6 class="text-muted mb-3">
+                                                    #{movie.genre} / #{movie.durationMin} #{txt['repertoire.minutes']}
+                                                </h6>
+
+                                                <p class="text-muted small"
+                                                   style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; text-align: justify;">
+                                                    #{movie.description}
+                                                </p>
+                                            </div>
+
+                                            <div class="flex-grow-1"></div>
+
+                                            <div class="movie-meta-bottom mt-3">
+                                                <div class="small border-start border-3 border-warning ps-3 py-1 mb-3 bg-light rounded-end">
+                                                    <span class="fw-bold text-dark">#{txt['repertoire.director']}:</span> #{movie.director} <br/>
+                                                    <span class="fw-bold text-dark">#{txt['repertoire.language']}:</span> #{movie.language} <br/>
+                                                    <span class="fw-bold text-dark">#{txt['repertoire.rating']}:</span> #{movie.ageRating} <br/>
+                                                    <span class="fw-bold text-dark">#{txt['repertoire.cast']}:</span>
+                                                    <h:outputText value="#{movie.cast.length() > 80 ? movie.cast.substring(0,80).concat('...') : movie.cast}" />
+                                                </div>
+
+                                                <div class="border-top pt-3">
+                                                    <div class="d-flex align-items-center mb-3">
+                                                        <i class="fa fa-ticket col_oran me-2"></i>
+                                                        <h6 class="fw-bold small text-uppercase mb-0">
+                                                            #{txt['repertoire.availableShowtimes']}
+                                                        </h6>
+                                                    </div>
+
+                                                    <div class="d-flex flex-wrap gap-2">
+                                                        <ui:repeat value="#{movieBB.getScreeningsForMovie(movie)}" var="s">
+                                                            <h:commandLink action="#{reservationBB.start(s.screeningId)}"
+                                                                           disabled="#{movieBB.isPast(s.startTime)}"
+                                                                           styleClass="btn px-4 py-2 fw-bold shadow-sm #{movieBB.isPast(s.startTime) ? 'btn-secondary opacity-50' : 'btn-orange'}"
+                                                                           style="#{movieBB.isPast(s.startTime) ? 'cursor: not-allowed;' : ''}">
+                                                                <h:outputText value="#{s.startTime}">
+                                                                    <f:convertDateTime pattern="HH:mm" timeZone="Europe/Warsaw" />
+                                                                </h:outputText>
+                                                            </h:commandLink>
+                                                        </ui:repeat>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ui:repeat>
+                    </h:form>
+
+                    <h:panelGroup rendered="#{empty movieBB.filteredMovies}">
+                        <div class="text-center py-5 shadow-sm bg-white rounded"
+                             style="border-radius: 20px !important; max-width: 950px; margin: 0 auto;">
+                            <i class="fa fa-calendar-times-o mb-3 d-block"
+                               style="font-size: 4rem; color: #f28b24;"></i>
+                            <h3 class="fw-bold">#{txt['repertoire.noScreenings.title']}</h3>
+                            <p class="text-muted">#{txt['repertoire.noScreenings.desc']}</p>
+                        </div>
+                    </h:panelGroup>
+
+                </div>
+            </section>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>
